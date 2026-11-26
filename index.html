@@ -191,7 +191,7 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
       step2:"Pulsa <b>Sortear</b>. Nadie ve el resultado, tampoco tú.",
       step3:"Envía a cada persona su mensaje por WhatsApp con su código.",
       participants:"Participantes",
-      namesHint:"Uno por línea. Teléfono opcional tras dos puntos (<code>Ana: 600112233</code>). Pon en la misma línea, separadas por <code>+</code>, a las personas que no deben tocarse entre sí (parejas).",
+      namesHint:"Uno por línea. Teléfono opcional tras dos puntos (<code>Ana: 600112233</code>). Pon en la misma línea, separadas por <code>+</code>, a las personas que no deben tocarse entre sí (<code>Nuria + Rubén</code>). Un nombre puede salir en varias líneas.",
       sample:"Nombres de ejemplo, cámbialos por los vuestros",
       sampleNames:"Ana: 600112233 + Pedro\nLucía\nMarcos + Elena\nJordi\nCarmen",
       eventLabel:"Nombre del evento",eventDefault:"Cena de Navidad",
@@ -203,11 +203,10 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
       copy:"Copiar",copied:"Copiado",sentTo:"Enviado a ",
       errEmpty:"Escribe o pega tu código.",
       errCode:"Ese código no es válido. Cópialo entero desde el mensaje de WhatsApp, con todos sus grupos.",
-      errDup:function(n){return"«"+n+"» aparece dos veces. Añade una inicial para distinguirlos."},
       errFew:"Hacen falta al menos 3 participantes.",
       errLink:"Pon el enlace público de esta página para que los participantes puedan abrirla.",
-      errImpossible:"Con estas parejas no hay ningún reparto posible. Quita alguna restricción.",
-      drawOk:function(n){return"Sorteo hecho entre "+n+" personas. Nadie se ha tocado a sí mismo ni a su pareja."},
+      errImpossible:"Con estas restricciones no hay ningún reparto posible. Quita alguna restricción.",
+      drawOk:function(n){return"Sorteo hecho entre "+n+" personas. Nadie se ha tocado a sí mismo ni a nadie que tenía vetado."},
       message:function(d){return"🎁 ¡Hola "+d.name+"! Ya está hecho el sorteo del amigo invisible"+(d.ev?" de "+d.ev:"")+".\n\n1. Abre este enlace: "+d.link+"\n2. Pega tu código personal:\n\n"+d.code+"\n\n"+
         extra(d,"Presupuesto","Fecha")+"🤫 No se lo enseñes a nadie."}
     },
@@ -222,7 +221,7 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
       step2:"Prem <b>Sortejar</b>. Ningú veu el resultat, tampoc tu.",
       step3:"Envia a cada persona el seu missatge per WhatsApp amb el seu codi.",
       participants:"Participants",
-      namesHint:"Un per línia. Telèfon opcional després de dos punts (<code>Anna: 600112233</code>). Posa a la mateixa línia, separades per <code>+</code>, les persones que no s'han de tocar entre elles (parelles).",
+      namesHint:"Un per línia. Telèfon opcional després de dos punts (<code>Anna: 600112233</code>). Posa a la mateixa línia, separades per <code>+</code>, les persones que no s'han de tocar entre elles (<code>Núria + Rubén</code>). Un nom pot sortir en diverses línies.",
       sample:"Noms d'exemple, canvieu-los pels vostres",
       sampleNames:"Anna: 600112233 + Pere\nLlúcia\nMarc + Elena\nJordi\nCarme",
       eventLabel:"Nom de l'esdeveniment",eventDefault:"Sopar de Nadal",
@@ -234,11 +233,10 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
       copy:"Copiar",copied:"Copiat",sentTo:"Enviat a ",
       errEmpty:"Escriu o enganxa el teu codi.",
       errCode:"Aquest codi no és vàlid. Copia'l sencer des del missatge de WhatsApp, amb tots els grups.",
-      errDup:function(n){return"«"+n+"» surt dues vegades. Afegeix-hi una inicial per distingir-los."},
       errFew:"Calen almenys 3 participants.",
       errLink:"Posa l'enllaç públic d'aquesta pàgina perquè els participants la puguin obrir.",
-      errImpossible:"Amb aquestes parelles no hi ha cap repartiment possible. Treu alguna restricció.",
-      drawOk:function(n){return"Sorteig fet entre "+n+" persones. Ningú s'ha tocat a si mateix ni a la seva parella."},
+      errImpossible:"Amb aquestes restriccions no hi ha cap repartiment possible. Treu alguna restricció.",
+      drawOk:function(n){return"Sorteig fet entre "+n+" persones. Ningú s'ha tocat a si mateix ni a ningú que tenia vetat."},
       message:function(d){return"🎁 Hola "+d.name+"! Ja s'ha fet el sorteig de l'amic invisible"+(d.ev?" de "+d.ev:"")+".\n\n1. Obre aquest enllaç: "+d.link+"\n2. Enganxa el teu codi personal:\n\n"+d.code+"\n\n"+
         extra(d,"Pressupost","Data")+"🤫 No l'ensenyis a ningú."}
     },
@@ -253,7 +251,7 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
       step2:"Press <b>Draw names</b>. Nobody sees the result, not even you.",
       step3:"Send each person their WhatsApp message with their code.",
       participants:"Participants",
-      namesHint:"One per line. Optional phone number after a colon (<code>Anna: 600112233</code>). Put people who must not draw each other (couples) on the same line, separated by <code>+</code>.",
+      namesHint:"One per line. Optional phone number after a colon (<code>Anna: 600112233</code>). Put people who must not draw each other on the same line, separated by <code>+</code> (<code>Nuria + Ruben</code>). A name can appear on several lines.",
       sample:"Example names, replace them with yours",
       sampleNames:"Anna: 600112233 + Peter\nLucy\nMark + Ellen\nGeorge\nKate",
       eventLabel:"Event name",eventDefault:"Christmas dinner",
@@ -265,11 +263,10 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
       copy:"Copy",copied:"Copied",sentTo:"Sent to ",
       errEmpty:"Type or paste your code.",
       errCode:"That code isn't valid. Copy the whole code from the WhatsApp message, including every group.",
-      errDup:function(n){return"“"+n+"” appears twice. Add an initial to tell them apart."},
       errFew:"You need at least 3 participants.",
       errLink:"Enter this page's public link so participants can open it.",
-      errImpossible:"No valid draw is possible with these couples. Remove a restriction.",
-      drawOk:function(n){return"Names drawn for "+n+" people. Nobody got themselves or their partner."},
+      errImpossible:"No valid draw is possible with these restrictions. Remove a restriction.",
+      drawOk:function(n){return"Names drawn for "+n+" people. Nobody got themselves or anyone they were kept apart from."},
       message:function(d){return"🎁 Hi "+d.name+"! The Secret Santa draw"+(d.ev?" for "+d.ev:"")+" is done.\n\n1. Open this link: "+d.link+"\n2. Paste your personal code:\n\n"+d.code+"\n\n"+
         extra(d,"Budget","Date")+"🤫 Don't show it to anyone."}
     }
@@ -390,18 +387,21 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
   $("link").value=location.protocol.indexOf("http")===0?cleanLink(location.href):"";
 
   function parse(text){
-    var people=[],seen={};
-    text.split(/\n/).forEach(function(line,gi){
+    var people=[],byKey={};
+    text.split(/\n/).forEach(function(line){
+      var inLine=[];
       line.split("+").forEach(function(chunk){
         chunk=chunk.trim();if(!chunk)return;
         var m=chunk.match(/^(.*?)(?:\s*:\s*([+\d\s().-]{6,}))?$/);
         var name=m[1].trim(),phone=(m[2]||"").replace(/\D/g,"");
         if(phone.length===9)phone="34"+phone;
         if(!name)return;
-        var key=name.toLowerCase();
-        if(seen[key])throw new Error(t.errDup(name));
-        seen[key]=1;people.push({name:name,phone:phone,group:gi});
+        var key=name.toLowerCase(),p=byKey[key];
+        if(!p){p=byKey[key]={name:name,phone:phone,avoid:{}};people.push(p)}
+        else if(phone&&!p.phone)p.phone=phone;
+        if(inLine.indexOf(p)<0)inLine.push(p);
       });
+      inLine.forEach(function(a){inLine.forEach(function(b){if(a!==b)a.avoid[b.name.toLowerCase()]=1})});
     });
     return people;
   }
@@ -409,7 +409,7 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
     var n=people.length,idx=people.map(function(_,i){return i});
     for(var tries=0;tries<20000;tries++){
       for(var i=n-1;i>0;i--){var a=new Uint32Array(1);crypto.getRandomValues(a);var j=a[0]%(i+1);var tmp=idx[i];idx[i]=idx[j];idx[j]=tmp}
-      var ok=true;for(var k=0;k<n;k++){if(people[idx[k]].group===people[k].group){ok=false;break}}
+      var ok=true;for(var k=0;k<n;k++){if(idx[k]===k||people[k].avoid[people[idx[k]].name.toLowerCase()]){ok=false;break}}
       if(ok)return idx.slice();
     }
     return null;
