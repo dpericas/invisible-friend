@@ -87,42 +87,52 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
 .steps{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.9rem}
 .sample{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:600}
 @media (prefers-reduced-motion:reduce){.gift .lid{transition:none}.gift.shake{animation:none}.reveal .name{animation:none}}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang{background:none;border:0;color:var(--muted);font:600 .8rem var(--body);padding:6px 10px;cursor:pointer;letter-spacing:.04em}
+.lang[aria-pressed="true"]{background:var(--ribbon);color:var(--ribbon-ink)}
+.lang:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 </style>
 </head>
 <body>
-
-
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
     <div class="brand">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="12" width="24" height="16" rx="3" fill="var(--ribbon)"/><rect x="1" y="8" width="28" height="7" rx="2.5" fill="var(--ribbon)"/><rect x="13" y="8" width="4" height="20" fill="var(--gold)"/><path d="M15 8c-3-6-9-5-7-1 1 2 5 1 7 1zm0 0c3-6 9-5 7-1-1 2-5 1-7 1z" fill="none" stroke="var(--gold)" stroke-width="2"/></svg>
-      Amigo Invisible
+      <span data-i18n="brand">Amigo Invisible</span>
     </div>
-    <button class="switch" id="toggleView" type="button">Soy quien organiza</button>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang" data-lang="es" lang="es" title="Español">ES</button>
+        <button type="button" class="lang" data-lang="ca" lang="ca" title="Català">CA</button>
+        <button type="button" class="lang" data-lang="en" lang="en" title="English">EN</button>
+      </div>
+      <button class="switch" id="toggleView" type="button"></button>
+    </div>
   </header>
 
   <!-- VISTA: DESCUBRIR -->
   <section id="viewReveal" class="card" aria-live="polite">
     <div id="askBlock" style="display:flex;flex-direction:column;gap:16px">
-      <h1>¿A quién le haces el regalo?</h1>
-      <p class="muted">Pega el código personal que te ha llegado por WhatsApp. Solo tú lo tienes, así que mira la pantalla a solas.</p>
+      <h1 data-i18n="h1"></h1>
+      <p class="muted" data-i18n="intro"></p>
       <div class="gift" id="gift"><div class="box"><div class="vr"></div></div><div class="lid"><div class="vr"></div><div class="bow"></div></div></div>
       <form id="revealForm" style="display:flex;flex-direction:column;gap:12px" novalidate>
-        <label for="code">Tu código
+        <label for="code"><span data-i18n="codeLabel"></span>
           <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-…">
         </label>
-        <button class="btn" type="submit">Abrir mi regalo</button>
+        <button class="btn" type="submit" data-i18n="openBtn"></button>
         <p class="msg" id="revealMsg"></p>
       </form>
     </div>
     <div id="resultBlock" hidden>
       <div class="reveal">
         <div class="gift open" style="margin-bottom:12px"><div class="box"><div class="vr"></div></div><div class="lid"><div class="vr"></div><div class="bow"></div></div></div>
-        <span class="eyebrow">Te ha tocado</span>
+        <span class="eyebrow" data-i18n="gotLabel"></span>
         <div class="name" id="targetName"></div>
-                <p class="muted small" style="margin-top:6px">Que no se entere nadie. Guarda el código por si se te olvida.</p>
-        <button class="ghost" id="hideBtn" type="button" style="margin-top:14px">Ocultar</button>
+        <p class="muted small" style="margin-top:6px" data-i18n="secret"></p>
+        <button class="ghost" id="hideBtn" type="button" style="margin-top:14px" data-i18n="hide"></button>
       </div>
     </div>
   </section>
@@ -130,41 +140,37 @@ textarea{min-height:170px;resize:vertical;font-family:var(--mono);font-size:.9re
   <!-- VISTA: ORGANIZAR -->
   <section id="viewOrg" hidden style="display:flex;flex-direction:column;gap:20px">
     <div class="card">
-      <h2>Organizar el sorteo</h2>
+      <h2 data-i18n="orgTitle"></h2>
       <ol class="steps">
-        <li>Escribe los participantes, uno por línea.</li>
-        <li>Pulsa <b>Sortear</b>. Nadie ve el resultado, tampoco tú.</li>
-        <li>Envía a cada persona su mensaje por WhatsApp con su código.</li>
+        <li data-i18n="step1"></li>
+        <li data-i18n-html="step2"></li>
+        <li data-i18n="step3"></li>
       </ol>
-      <label for="names">Participantes
-        <span class="hint">Uno por línea. Teléfono opcional tras dos puntos (<code>Ana: 600112233</code>). Pon en la misma línea, separadas por <code>+</code>, a las personas que no deben tocarse entre sí (parejas).</span>
-        <textarea id="names" spellcheck="false">Ana: 600112233 + Pedro
-Lucía
-Marcos + Elena
-Jordi
-Carmen</textarea>
+      <label for="names"><span data-i18n="participants"></span>
+        <span class="hint" data-i18n-html="namesHint"></span>
+        <textarea id="names" spellcheck="false"></textarea>
       </label>
-      <span class="sample">Nombres de ejemplo, cámbialos por los vuestros</span>
-      <label for="eventName">Nombre del evento
-        <input id="eventName" value="Cena de Navidad">
+      <span class="sample" data-i18n="sample"></span>
+      <label for="eventName"><span data-i18n="eventLabel"></span>
+        <input id="eventName">
       </label>
       <div class="row">
-        <label for="budget">Presupuesto <input id="budget" value="20 €"></label>
-        <label for="date">Fecha <input id="date" value="20 de diciembre"></label>
+        <label for="budget"><span data-i18n="budget"></span> <input id="budget"></label>
+        <label for="date"><span data-i18n="date"></span> <input id="date"></label>
       </div>
-      <label for="link">Enlace a esta página
-        <span class="hint">El que abrirán los participantes. Comprueba que se abre sin tu sesión.</span>
+      <label for="link"><span data-i18n="link"></span>
+        <span class="hint" data-i18n="linkHint"></span>
         <input id="link" inputmode="url">
       </label>
-      <button class="btn" id="drawBtn" type="button">Sortear</button>
+      <button class="btn" id="drawBtn" type="button" data-i18n="drawBtn"></button>
       <p class="msg" id="drawMsg"></p>
     </div>
 
     <div class="card" id="resultsCard" hidden>
-      <h2>Mensajes listos</h2>
-      <p class="muted small">Cada mensaje lleva el enlace y el código de esa persona. El código no dice el nombre a simple vista, pero no lo pruebes aquí si participas. Marca cada uno al enviarlo.</p>
+      <h2 data-i18n="resultsTitle"></h2>
+      <p class="muted small" data-i18n="resultsHint"></p>
       <div class="list" id="list"></div>
-      <p class="muted small">Si recargas la página se pierde el sorteo y habría que repetirlo. Envía todos los mensajes antes de cerrar.</p>
+      <p class="muted small" data-i18n="reloadWarn"></p>
     </div>
   </section>
 </div>
@@ -172,6 +178,104 @@ Carmen</textarea>
 <script>
 (function(){
   "use strict";
+  // ---------- Textos ----------
+  var T={
+    es:{
+      title:"Amigo Invisible",brand:"Amigo Invisible",toOrg:"Soy quien organiza",toReveal:"Descubrir mi amigo invisible",
+      h1:"¿A quién le haces el regalo?",
+      intro:"Pega el código personal que te ha llegado por WhatsApp. Solo tú lo tienes, así que mira la pantalla a solas.",
+      codeLabel:"Tu código",openBtn:"Abrir mi regalo",gotLabel:"Te ha tocado",
+      secret:"Que no se entere nadie. Guarda el código por si se te olvida.",hide:"Ocultar",
+      orgTitle:"Organizar el sorteo",
+      step1:"Escribe los participantes, uno por línea.",
+      step2:"Pulsa <b>Sortear</b>. Nadie ve el resultado, tampoco tú.",
+      step3:"Envía a cada persona su mensaje por WhatsApp con su código.",
+      participants:"Participantes",
+      namesHint:"Uno por línea. Teléfono opcional tras dos puntos (<code>Ana: 600112233</code>). Pon en la misma línea, separadas por <code>+</code>, a las personas que no deben tocarse entre sí (parejas).",
+      sample:"Nombres de ejemplo, cámbialos por los vuestros",
+      sampleNames:"Ana: 600112233 + Pedro\nLucía\nMarcos + Elena\nJordi\nCarmen",
+      eventLabel:"Nombre del evento",eventDefault:"Cena de Navidad",
+      budget:"Presupuesto",date:"Fecha",dateDefault:"20 de diciembre",
+      link:"Enlace a esta página",linkHint:"El que abrirán los participantes.",
+      drawBtn:"Sortear",resultsTitle:"Mensajes listos",
+      resultsHint:"Cada mensaje lleva el enlace y el código de esa persona. Si participas, no pruebes los códigos de los demás. Marca cada uno al enviarlo.",
+      reloadWarn:"Si recargas la página se pierde el sorteo y habría que repetirlo. Envía todos los mensajes antes de cerrar.",
+      copy:"Copiar",copied:"Copiado",sentTo:"Enviado a ",
+      errEmpty:"Escribe o pega tu código.",
+      errCode:"Ese código no es válido. Cópialo entero desde el mensaje de WhatsApp, con todos sus grupos.",
+      errDup:function(n){return"«"+n+"» aparece dos veces. Añade una inicial para distinguirlos."},
+      errFew:"Hacen falta al menos 3 participantes.",
+      errLink:"Pon el enlace público de esta página para que los participantes puedan abrirla.",
+      errImpossible:"Con estas parejas no hay ningún reparto posible. Quita alguna restricción.",
+      drawOk:function(n){return"Sorteo hecho entre "+n+" personas. Nadie se ha tocado a sí mismo ni a su pareja."},
+      message:function(d){return"🎁 ¡Hola "+d.name+"! Ya está hecho el sorteo del amigo invisible"+(d.ev?" de "+d.ev:"")+".\n\n1. Abre este enlace: "+d.link+"\n2. Pega tu código personal:\n\n"+d.code+"\n\n"+
+        extra(d,"Presupuesto","Fecha")+"🤫 No se lo enseñes a nadie."}
+    },
+    ca:{
+      title:"Amic Invisible",brand:"Amic Invisible",toOrg:"Organitzo jo",toReveal:"Descobrir el meu amic invisible",
+      h1:"A qui li fas el regal?",
+      intro:"Enganxa el codi personal que t'ha arribat per WhatsApp. Només el tens tu, així que mira la pantalla sense ningú al costat.",
+      codeLabel:"El teu codi",openBtn:"Obrir el meu regal",gotLabel:"T'ha tocat",
+      secret:"Que no se n'assabenti ningú. Guarda el codi per si se t'oblida.",hide:"Amagar",
+      orgTitle:"Organitzar el sorteig",
+      step1:"Escriu els participants, un per línia.",
+      step2:"Prem <b>Sortejar</b>. Ningú veu el resultat, tampoc tu.",
+      step3:"Envia a cada persona el seu missatge per WhatsApp amb el seu codi.",
+      participants:"Participants",
+      namesHint:"Un per línia. Telèfon opcional després de dos punts (<code>Anna: 600112233</code>). Posa a la mateixa línia, separades per <code>+</code>, les persones que no s'han de tocar entre elles (parelles).",
+      sample:"Noms d'exemple, canvieu-los pels vostres",
+      sampleNames:"Anna: 600112233 + Pere\nLlúcia\nMarc + Elena\nJordi\nCarme",
+      eventLabel:"Nom de l'esdeveniment",eventDefault:"Sopar de Nadal",
+      budget:"Pressupost",date:"Data",dateDefault:"20 de desembre",
+      link:"Enllaç a aquesta pàgina",linkHint:"El que obriran els participants.",
+      drawBtn:"Sortejar",resultsTitle:"Missatges a punt",
+      resultsHint:"Cada missatge porta l'enllaç i el codi d'aquella persona. Si hi participes, no provis els codis dels altres. Marca'ls a mesura que els enviïs.",
+      reloadWarn:"Si recarregues la pàgina es perd el sorteig i caldria repetir-lo. Envia tots els missatges abans de tancar.",
+      copy:"Copiar",copied:"Copiat",sentTo:"Enviat a ",
+      errEmpty:"Escriu o enganxa el teu codi.",
+      errCode:"Aquest codi no és vàlid. Copia'l sencer des del missatge de WhatsApp, amb tots els grups.",
+      errDup:function(n){return"«"+n+"» surt dues vegades. Afegeix-hi una inicial per distingir-los."},
+      errFew:"Calen almenys 3 participants.",
+      errLink:"Posa l'enllaç públic d'aquesta pàgina perquè els participants la puguin obrir.",
+      errImpossible:"Amb aquestes parelles no hi ha cap repartiment possible. Treu alguna restricció.",
+      drawOk:function(n){return"Sorteig fet entre "+n+" persones. Ningú s'ha tocat a si mateix ni a la seva parella."},
+      message:function(d){return"🎁 Hola "+d.name+"! Ja s'ha fet el sorteig de l'amic invisible"+(d.ev?" de "+d.ev:"")+".\n\n1. Obre aquest enllaç: "+d.link+"\n2. Enganxa el teu codi personal:\n\n"+d.code+"\n\n"+
+        extra(d,"Pressupost","Data")+"🤫 No l'ensenyis a ningú."}
+    },
+    en:{
+      title:"Secret Santa",brand:"Secret Santa",toOrg:"I'm organising",toReveal:"Reveal my person",
+      h1:"Who are you buying a gift for?",
+      intro:"Paste the personal code you got on WhatsApp. Only you have it, so look at the screen on your own.",
+      codeLabel:"Your code",openBtn:"Open my gift",gotLabel:"You got",
+      secret:"Keep it secret. Save the code in case you forget.",hide:"Hide",
+      orgTitle:"Organise the draw",
+      step1:"Enter the participants, one per line.",
+      step2:"Press <b>Draw names</b>. Nobody sees the result, not even you.",
+      step3:"Send each person their WhatsApp message with their code.",
+      participants:"Participants",
+      namesHint:"One per line. Optional phone number after a colon (<code>Anna: 600112233</code>). Put people who must not draw each other (couples) on the same line, separated by <code>+</code>.",
+      sample:"Example names, replace them with yours",
+      sampleNames:"Anna: 600112233 + Peter\nLucy\nMark + Ellen\nGeorge\nKate",
+      eventLabel:"Event name",eventDefault:"Christmas dinner",
+      budget:"Budget",date:"Date",dateDefault:"20 December",
+      link:"Link to this page",linkHint:"The one participants will open.",
+      drawBtn:"Draw names",resultsTitle:"Messages ready",
+      resultsHint:"Each message has the link and that person's code. If you're taking part, don't try other people's codes. Tick each one as you send it.",
+      reloadWarn:"Reloading the page loses the draw and you'd have to redo it. Send every message before closing.",
+      copy:"Copy",copied:"Copied",sentTo:"Sent to ",
+      errEmpty:"Type or paste your code.",
+      errCode:"That code isn't valid. Copy the whole code from the WhatsApp message, including every group.",
+      errDup:function(n){return"“"+n+"” appears twice. Add an initial to tell them apart."},
+      errFew:"You need at least 3 participants.",
+      errLink:"Enter this page's public link so participants can open it.",
+      errImpossible:"No valid draw is possible with these couples. Remove a restriction.",
+      drawOk:function(n){return"Names drawn for "+n+" people. Nobody got themselves or their partner."},
+      message:function(d){return"🎁 Hi "+d.name+"! The Secret Santa draw"+(d.ev?" for "+d.ev:"")+" is done.\n\n1. Open this link: "+d.link+"\n2. Paste your personal code:\n\n"+d.code+"\n\n"+
+        extra(d,"Budget","Date")+"🤫 Don't show it to anyone."}
+    }
+  };
+  function extra(d,b,f){var x=[d.bud&&(b+": "+d.bud),d.dt&&(f+": "+d.dt)].filter(Boolean).join(" · ");return x?x+"\n\n":""}
+
   // ---------- Codificación de códigos (base32 Crockford + flujo pseudoaleatorio) ----------
   var ALPH = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
   var SALT = 0x5EC12E7A;
@@ -198,34 +302,64 @@ Carmen</textarea>
     try{return{name:new TextDecoder("utf-8",{fatal:true}).decode(new Uint8Array(payload))}}catch(e){return null}
   }
 
-  // ---------- Vistas ----------
   var $=function(id){return document.getElementById(id)};
+
+  // ---------- Idioma ----------
+  function pickLang(){
+    var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+    if(q&&T[q])return q;
+    try{var s=localStorage.getItem("ai-lang");if(s&&T[s])return s}catch(e){}
+    var nav=((navigator.languages&&navigator.languages[0])||navigator.language||"es").toLowerCase();
+    if(nav.indexOf("ca")===0)return"ca";if(nav.indexOf("en")===0)return"en";return"es";
+  }
+  var lang=pickLang(),t=T[lang];
+  var DEFAULTS={names:"sampleNames",eventName:"eventDefault",date:"dateDefault"};
+  function setLang(l,save){
+    var prev=t;lang=l;t=T[l];
+    document.documentElement.lang=l;document.title=t.title;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t[el.getAttribute("data-i18n")]});
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){el.innerHTML=t[el.getAttribute("data-i18n-html")]});
+    document.querySelectorAll(".lang").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===l))});
+    // Cambia los valores de ejemplo solo si no se han editado
+    Object.keys(DEFAULTS).forEach(function(id){
+      var el=$(id),k=DEFAULTS[id];
+      if(!el.value||Object.keys(T).some(function(x){return el.value===T[x][k]})||el.value===prev[k])el.value=t[k];
+    });
+    if(!$("budget").value)$("budget").value="20 €";
+    $("revealMsg").textContent="";
+    updateToggle();
+    if(lastDraw)renderDraw();else $("drawMsg").textContent="";
+    if(save){try{localStorage.setItem("ai-lang",l)}catch(e){}}
+  }
+  document.querySelectorAll(".lang").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true)})});
+
+  // ---------- Vistas ----------
+  function isOrg(){return !$("viewOrg").hidden}
+  function updateToggle(){$("toggleView").textContent=isOrg()?t.toReveal:t.toOrg}
   function show(view){
     var org=view==="organizar";
-    $("viewOrg").hidden=!org;$("viewReveal").hidden=org;
-    $("toggleView").textContent=org?"Descubrir mi amigo invisible":"Soy quien organiza";
+    $("viewOrg").hidden=!org;$("viewReveal").hidden=org;updateToggle();
   }
   $("toggleView").addEventListener("click",function(){
-    var org=$("viewOrg").hidden;
+    var org=!isOrg();
     try{history.replaceState(null,"",org?"#organizar":location.pathname+location.search)}catch(e){}
     show(org?"organizar":"descubrir");
   });
   window.addEventListener("hashchange",function(){show(location.hash==="#organizar"?"organizar":"descubrir")});
-  show(location.hash==="#organizar"?"organizar":"descubrir");
 
   // ---------- Descubrir ----------
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   $("revealForm").addEventListener("submit",function(e){
     e.preventDefault();
     var r=decode($("code").value),msg=$("revealMsg");
-    if(!$("code").value.trim()){msg.className="msg err";msg.textContent="Escribe o pega tu código.";return}
-    if(!r){msg.className="msg err";msg.textContent="Ese código no es válido. Cópialo entero desde el mensaje de WhatsApp, con todos sus grupos.";return}
+    if(!$("code").value.trim()){msg.className="msg err";msg.textContent=t.errEmpty;return}
+    if(!r){msg.className="msg err";msg.textContent=t.errCode;return}
     msg.textContent="";
     var g=$("gift");g.classList.add("shake");
     setTimeout(function(){
       g.classList.remove("shake");
       $("targetName").textContent=r.name;
-            $("askBlock").hidden=true;$("resultBlock").hidden=false;
+      $("askBlock").hidden=true;$("resultBlock").hidden=false;
       if(!reduce)confetti();
     },reduce?0:1000);
   });
@@ -239,16 +373,21 @@ Carmen</textarea>
     var cols=[cs.getPropertyValue("--ribbon"),cs.getPropertyValue("--gold"),cs.getPropertyValue("--ok"),"#4aa3ff"];
     var ps=[];for(var i=0;i<160;i++)ps.push({x:W/2,y:H*0.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[i%4].trim()});
     var t0=performance.now();
-    (function step(t){
+    (function step(now){
       ctx.clearRect(0,0,W,H);
       ps.forEach(function(p){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore()});
-      if(t-t0<3500)requestAnimationFrame(step);else ctx.clearRect(0,0,W,H);
+      if(now-t0<3500)requestAnimationFrame(step);else ctx.clearRect(0,0,W,H);
     })(t0);
   }
 
   // ---------- Organizar ----------
-  var DEFAULT_LINK="";
-  $("link").value=DEFAULT_LINK||(location.protocol.indexOf("http")===0?location.href.split("#")[0]:"");
+  function cleanLink(href){
+    try{var u=new URL(href);u.hash="";u.searchParams.delete("lang");return u.toString()}catch(e){return String(href).split("#")[0]}
+  }
+  function linkFor(href,l){
+    try{var u=new URL(href);u.hash="";u.searchParams.set("lang",l);return u.toString()}catch(e){return href}
+  }
+  $("link").value=location.protocol.indexOf("http")===0?cleanLink(location.href):"";
 
   function parse(text){
     var people=[],seen={};
@@ -260,7 +399,7 @@ Carmen</textarea>
         if(phone.length===9)phone="34"+phone;
         if(!name)return;
         var key=name.toLowerCase();
-        if(seen[key])throw new Error("«"+name+"» aparece dos veces. Añade una inicial para distinguirlos.");
+        if(seen[key])throw new Error(t.errDup(name));
         seen[key]=1;people.push({name:name,phone:phone,group:gi});
       });
     });
@@ -269,51 +408,57 @@ Carmen</textarea>
   function draw(people){
     var n=people.length,idx=people.map(function(_,i){return i});
     for(var tries=0;tries<20000;tries++){
-      for(var i=n-1;i>0;i--){var a=new Uint32Array(1);crypto.getRandomValues(a);var j=a[0]%(i+1);var t=idx[i];idx[i]=idx[j];idx[j]=t}
+      for(var i=n-1;i>0;i--){var a=new Uint32Array(1);crypto.getRandomValues(a);var j=a[0]%(i+1);var tmp=idx[i];idx[i]=idx[j];idx[j]=tmp}
       var ok=true;for(var k=0;k<n;k++){if(people[idx[k]].group===people[k].group){ok=false;break}}
       if(ok)return idx.slice();
     }
     return null;
   }
 
-  $("drawBtn").addEventListener("click",function(){
-    var msg=$("drawMsg"),people;
-    try{people=parse($("names").value)}catch(e){msg.className="msg err";msg.textContent=e.message;return}
-    if(people.length<3){msg.className="msg err";msg.textContent="Hacen falta al menos 3 participantes.";return}
-    var link=$("link").value.trim();
-    if(!/^https?:\/\//.test(link)){msg.className="msg err";msg.textContent="Pon el enlace público de esta página para que los participantes puedan abrirla.";return}
-    var perm=draw(people);
-    if(!perm){msg.className="msg err";msg.textContent="Con estas parejas no hay ningún reparto posible. Quita alguna restricción.";return}
-    var ev=$("eventName").value.trim(),bud=$("budget").value.trim(),dt=$("date").value.trim();
-    var extra=[bud&&("Presupuesto: "+bud),dt&&("Fecha: "+dt)].filter(Boolean).join(" · ");
-    var list=$("list");list.innerHTML="";
-    people.forEach(function(p,i){
-      var code=encode(people[perm[i]].name);
-      var text="🎁 ¡Hola "+p.name+"! Ya está hecho el sorteo del amigo invisible"+(ev?" de "+ev:"")+".\n\n"+
-        "1. Abre este enlace: "+link+"\n2. Pega tu código personal:\n\n"+code+"\n\n"+
-        (extra?extra+"\n\n":"")+"🤫 No se lo enseñes a nadie.";
+  var lastDraw=null;
+  function renderDraw(){
+    var d=lastDraw,list=$("list");list.innerHTML="";
+    d.people.forEach(function(p,i){
+      var text=t.message({name:p.name,ev:d.ev,bud:d.bud,dt:d.dt,code:d.codes[i],link:linkFor(d.link,lang)});
       var url="https://wa.me/"+(p.phone||"")+"?text="+encodeURIComponent(text);
-      var row=document.createElement("div");row.className="item";
+      var row=document.createElement("div");row.className="item"+(d.sent[i]?" sent":"");
       var who=document.createElement("label");who.className="who";
-      var cb=document.createElement("input");cb.type="checkbox";cb.id="sent-"+i;cb.setAttribute("aria-label","Enviado a "+p.name);
-      cb.addEventListener("change",function(){row.classList.toggle("sent",cb.checked)});
+      var cb=document.createElement("input");cb.type="checkbox";cb.id="sent-"+i;cb.checked=d.sent[i];cb.setAttribute("aria-label",t.sentTo+p.name);
+      var mark=function(v){d.sent[i]=v;cb.checked=v;row.classList.toggle("sent",v)};
+      cb.addEventListener("change",function(){mark(cb.checked)});
       var sp=document.createElement("span");sp.textContent=p.name;who.appendChild(cb);who.appendChild(sp);
       var acts=document.createElement("div");acts.className="acts";
       var wa=document.createElement("a");wa.className="ghost wa";wa.href=url;wa.target="_blank";wa.rel="noopener";wa.textContent="WhatsApp";
-      wa.addEventListener("click",function(){cb.checked=true;row.classList.add("sent")});
-      var cp=document.createElement("button");cp.type="button";cp.className="ghost";cp.textContent="Copiar";
+      wa.addEventListener("click",function(){mark(true)});
+      var cp=document.createElement("button");cp.type="button";cp.className="ghost";cp.textContent=t.copy;
       cp.addEventListener("click",function(){
-        var done=function(){cp.textContent="Copiado";setTimeout(function(){cp.textContent="Copiar"},1500)};
+        var done=function(){cp.textContent=t.copied;setTimeout(function(){cp.textContent=t.copy},1500)};
         if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done()})}else{fallbackCopy(text);done()}
       });
       acts.appendChild(wa);acts.appendChild(cp);row.appendChild(who);row.appendChild(acts);list.appendChild(row);
     });
     $("resultsCard").hidden=false;
-    msg.className="msg ok";msg.textContent="Sorteo hecho entre "+people.length+" personas. Nadie se ha tocado a sí mismo ni a su pareja.";
+    var msg=$("drawMsg");msg.className="msg ok";msg.textContent=t.drawOk(d.people.length);
+  }
+
+  $("drawBtn").addEventListener("click",function(){
+    var msg=$("drawMsg"),people;
+    try{people=parse($("names").value)}catch(e){msg.className="msg err";msg.textContent=e.message;return}
+    if(people.length<3){msg.className="msg err";msg.textContent=t.errFew;return}
+    var link=$("link").value.trim();
+    if(!/^https?:\/\//.test(link)){msg.className="msg err";msg.textContent=t.errLink;return}
+    var perm=draw(people);
+    if(!perm){msg.className="msg err";msg.textContent=t.errImpossible;return}
+    lastDraw={people:people,link:link,ev:$("eventName").value.trim(),bud:$("budget").value.trim(),dt:$("date").value.trim(),
+      codes:people.map(function(_,i){return encode(people[perm[i]].name)}),sent:people.map(function(){return false})};
+    renderDraw();
     $("resultsCard").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
   });
-  function fallbackCopy(t){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta)}
+  function fallbackCopy(s){var ta=document.createElement("textarea");ta.value=s;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta)}
 
+  // ---------- Arranque ----------
+  show(location.hash==="#organizar"?"organizar":"descubrir");
+  setLang(lang,false);
 })();
 </script>
 
